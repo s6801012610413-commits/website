@@ -1,13 +1,45 @@
 <!DOCTYPE html>
+<html lang="th">
 <head>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/s6801012610413-commits/Our_team@main/style.css">
 </head>
 <body>
-    <h1>Kunakorn Charoensuk</h1>
-    <p>    My hobby is playing video games</p>
-    <p>    My favorite movie is Harry Potter</p>
-    <a href="https://www.harrypotter.com/">    Harry Potter Website</a>
-    <p>    My favourite song is jee hoi
-    </p>
-    <a href="https://www.youtube.com/watch?v=Jd4Hd-HFgls&list=RDJd4Hd-HFgls&start_radio=1">    jee hoi</a>
+    <h1 id="name"></h1>
+    <p id="hobby"></p>
+
+    <p id="movie-title"></p>
+    <a id="movie-link">Harry Potter Website</a>
+
+    <p id="music-title"></p>
+    <a id="music-link">jee hoi</a>
+
+    <script>
+        // ดึงข้อมูลจาก info.xml แล้วใส่ลงใน HTML
+        fetch("info.xml")
+            .then(function (res) {
+                if (!res.ok) throw new Error("โหลด info.xml ไม่ได้");
+                return res.text();
+            })
+            .then(function (text) {
+                var xml = new DOMParser().parseFromString(text, "application/xml");
+                var get = function (path) {
+                    var el = xml.querySelector(path);
+                    return el ? el.textContent.trim() : "";
+                };
+
+                document.getElementById("name").textContent = get("person").replace("My name is ", "");
+                document.getElementById("hobby").textContent = get("hobby");
+
+                document.getElementById("movie-title").textContent = get("movie > title");
+                document.getElementById("movie-link").href = get("movie > link");
+
+                document.getElementById("music-title").textContent = get("music > title");
+                document.getElementById("music-link").href = get("music > link");
+            })
+            .catch(function (err) {
+                document.getElementById("name").textContent = "Error";
+                document.getElementById("hobby").textContent = err.message;
+            });
+    </script>
 </body>
+</html>
