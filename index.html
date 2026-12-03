@@ -12,7 +12,7 @@
 
     <p id="music-title"></p>
     <a id="music-link">jee hoi</a>
-    <a href="https://s6801012610413-commits.github.io/Our_team/">Back</a>
+    <p><a href="https://s6801012610413-commits.github.io/Our_team/">Back</a></p>
 
     <script>
         // ดึงข้อมูลจาก info.xml แล้วใส่ลงใน HTML
@@ -36,10 +36,11 @@
 
                 document.getElementById("music-title").textContent = get("music > title");
                 document.getElementById("music-link").href = get("music > link");
+                document.getElementById("back-link").href = get("back > link");
             })
             .catch(function (err) {
                 document.getElementById("name").textContent = "Error";
-                document.getElementById("hobby").textContent = err.message;
+                document.getElementById("hobby").textContent = err.message;S
             });
     </script>
 </body>
