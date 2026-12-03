@@ -12,36 +12,34 @@
 
     <p id="music-title"></p>
     <a id="music-link">jee hoi</a>
-    <p><a href="https://s6801012610413-commits.github.io/Our_team/">Back</a></p>
+    <p><a id="back-link">Back</a></p>
 
-    <script>
-        // ดึงข้อมูลจาก info.xml แล้วใส่ลงใน HTML
-        fetch("info.xml")
-            .then(function (res) {
-                if (!res.ok) throw new Error("โหลด info.xml ไม่ได้");
-                return res.text();
-            })
-            .then(function (text) {
-                var xml = new DOMParser().parseFromString(text, "application/xml");
-                var get = function (path) {
-                    var el = xml.querySelector(path);
-                    return el ? el.textContent.trim() : "";
-                };
+<script>
+    fetch("info.xml")
+        .then(function (res) {
+            if (!res.ok) throw new Error("โหลด info.xml ไม่ได้");
+            return res.text();
+        })
+        .then(function (text) {
+            var xml = new DOMParser().parseFromString(text, "application/xml");
+            var get = function (path) {
+                var el = xml.querySelector(path);
+                return el ? el.textContent.trim() : "";
+            };
 
-                document.getElementById("name").textContent = get("name");
-                document.getElementById("hobby").textContent = get("hobby");
+            document.getElementById("name").textContent = get("name");
+            document.getElementById("hobby").textContent = get("hobby");
 
-                document.getElementById("movie-title").textContent = get("movie > title");
-                document.getElementById("movie-link").href = get("movie > link");
+            document.getElementById("movie-title").textContent = get("movie > title");
+            document.getElementById("movie-link").href = get("movie > link");
 
-                document.getElementById("music-title").textContent = get("music > title");
-                document.getElementById("music-link").href = get("music > link");
-                document.getElementById("back-link").href = get("back > link");
-            })
-            .catch(function (err) {
-                document.getElementById("name").textContent = "Error";
-                document.getElementById("hobby").textContent = err.message;S
-            });
-    </script>
+            document.getElementById("music-title").textContent = get("music > title");
+            document.getElementById("music-link").href = get("music > link");
+        })
+        .catch(function (err) {
+            document.getElementById("name").textContent = "Error";
+            document.getElementById("hobby").textContent = err.message;
+        });
+</script>
 </body>
 </html>
